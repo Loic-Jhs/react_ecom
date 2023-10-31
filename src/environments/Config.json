@@ -2,6 +2,7 @@
   "API" : {
     "key_user" : "",
     "key_pass": "",
-    "url" : ""
+    "url" : "",
+    "api_url" : ""
   }
 }
