@@ -3,6 +3,7 @@
     "key_user" : "",
     "key_pass": "",
     "url" : "",
-    "api_url" : ""
+    "api_url" : "",
+    "api_Token" : ""
   }
 }
