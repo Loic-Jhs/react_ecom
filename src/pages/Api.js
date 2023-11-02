@@ -2,24 +2,39 @@ import React, {useEffect, useState} from 'react';
 import {
     getItemsProductAPI_element,
     getTokenConnexion_element,
+    getTokenConnexion,
     ProductAPI_element
 } from "../API/API";
-import {jsonToObj} from "../Utils/Utils";
+import {
+    jsonToObj,
+    setCookie,
+    getCookie
+} from "../Utils/Utils";
 
 export const Api = () => {
     const [print, setPrint] = useState(JSON.stringify({}));
     const [ID, setID] = useState(0);
     const [ID_list, setID_list] = useState("[]");
     const [Data, setData] = useState({});
+    const [token, setToken] = useState("")
 
-    // const token = getTokenConnexion_element("", "").then((res) => {
-    //     try{
-    //         console.log(res.data.token)
-    //     }catch(e) {
-    //         console.log(e)
+    // getTokenConnexion_element("", "").then((res) => {
+    //         try {
+    //             console.log(res)
+    //             setCookie("token", res, 1);
+    //         } catch (e) {
+    //             console.log(e)
+    //             setCookie("token", "", 1);
+    //         }
     //     }
-    // }
     // );
+
+    useEffect(
+        () => {
+            setToken(getCookie("token"));
+        },
+        []
+    );
 
     const onclick = (value) => {
         if (value === "all") {
@@ -59,17 +74,21 @@ export const Api = () => {
 
     return (
         <div>
-            <button onClick={() => onclick(117)}>Get items 117</button>
-            <button onClick={() => onclick(105)}>Get items 105</button>
-            <button onClick={() => onclick(124)}>Get items 124</button>
-            <button onClick={() => onclick("all")}>Get All items</button>
+            <p>Token: {token}</p>
             <br/>
-            <p> ID {ID} | {ID_list}</p>
-            <hr/>
-            <br/>
+            <div className="button-block">
+                <button onClick={() => onclick(117)}>Get items 117</button>
+                <button onClick={() => onclick(105)}>Get items 105</button>
+                <button onClick={() => onclick(124)}>Get items 124</button>
+                <button onClick={() => onclick("all")}>Get All items</button>
+                <br/>
+                <p>ID {ID} | {ID_list}</p>
+                <hr/>
+                <br/>
 
-            <div>
-                {print}
+                <div>
+                    {print}
+                </div>
             </div>
         </div>
     );
