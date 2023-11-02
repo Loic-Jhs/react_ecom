@@ -182,9 +182,6 @@ export const getTokenConnexion_element = async (user, pwd) => {
  * @returns {Promise<axios.AxiosResponse<any>>}
  */
 const validePayment = async (cardNumber, cardExpirationDate, cardCvx) => {
-    console.log(
-        "http://localhost:3001/PaymentValidation?cardNumber=" + cardNumber + "&cardExpirationDate=" + cardExpirationDate + "&cardCvx=" + cardCvx
-    );
     return axios.get(
         "http://localhost:3001/PaymentValidation?cardNumber=" + cardNumber + "&cardExpirationDate=" + cardExpirationDate + "&cardCvx=" + cardCvx
     );

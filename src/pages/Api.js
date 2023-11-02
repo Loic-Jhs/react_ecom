@@ -58,6 +58,10 @@ export const Api = () => {
         });
     }
 
+    const onclickClearValidePayment = () => {
+        setApiValidePaymentResponse("");
+    }
+
     const onclick = (value) => {
         if (value === "all") {
             ProductAPI_element().then((res) => {
@@ -113,7 +117,7 @@ export const Api = () => {
                 </p>
                 <hr/>
                 <br/>
-                <p className="ClassAPI_ValidePayment"> Valide Payment: <button onClick={() => onclickVerifyPayment("1234567891234567", "12/22", "123")}>Test Payment 1234567891234567</button>
+                <p className="ClassAPI_ValidePayment"> Valide Payment: <button onClick={() => onclickVerifyPayment("1234567891234567", "12/22", "123")}>Test Payment 1234567891234567</button> <button onClick={() => onclickClearValidePayment()}>Clear</button>
                     <div className="ClassAPI_ValidePayment_div">{apiValidePaymentResponse}</div>
                 </p>
                 <hr/>
