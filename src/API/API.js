@@ -1,5 +1,6 @@
 import axios from "axios";
 import Config from "./../environments/Config.json";
+import {jsonToObj} from "../utils/Utils";
 
 /**
  * get info api in Config.json
@@ -13,6 +14,73 @@ const getConfigAPI = (key) => {
 // Variables
 // const key_user = getConfigAPI("key_user");
 // const key_pass = getConfigAPI("key_pass");
+
+/**
+ * Generic Axios Call for API
+ * @param target string target of API
+ * @returns {Promise<axios.AxiosResponse<any>>}
+ */
+const getGenericApiCall = async (target) => {
+    try{
+    return axios.get(
+        target,
+    );
+    }catch (e) {
+        return e;
+    }
+}
+
+/**
+ * Generic Axios Call for API
+ * @param target string target of API
+ * @returns {{}}
+ */
+export const getGenericApiCall_element = async (target) => {
+    const res = getGenericApiCall(target).then((res) => {
+        try {
+            return res.data;
+        } catch (e) {
+            return e;
+        }
+    });
+
+    return (await res);
+}
+
+/**
+ * Generic Axios Call for API by id
+ * @param target string target of API
+ * @param id int id of API
+ * @returns {Promise<axios.AxiosResponse<any>>}
+ */
+const getGenericApiCallById = async (target,id) => {
+    if (target[target.length - 1] !== "/"){
+        target = target + "/";
+    }
+
+    return axios.get(
+        target + id,
+    );
+
+}
+
+/**
+ * Generic Axios Call for API by id
+ * @param target string target of API
+ * @param id int id of API
+ * @returns {{}}
+ */
+export const getGenericApiCallById_element = async (target,id) => {
+    const res = getGenericApiCallById(target,id).then((res) => {
+        try {
+            return res.data;
+        } catch (e) {
+            return e;
+        }
+    });
+
+    return (await res);
+}
 
 /**
  * Get all products
