@@ -21,11 +21,11 @@ const getConfigAPI = (key) => {
  * @returns {Promise<axios.AxiosResponse<any>>}
  */
 const getGenericApiCall = async (target) => {
-    try{
-    return axios.get(
-        target,
-    );
-    }catch (e) {
+    try {
+        return axios.get(
+            target,
+        );
+    } catch (e) {
         return e;
     }
 }
@@ -53,8 +53,8 @@ export const getGenericApiCall_element = async (target) => {
  * @param id int id of API
  * @returns {Promise<axios.AxiosResponse<any>>}
  */
-const getGenericApiCallById = async (target,id) => {
-    if (target[target.length - 1] !== "/"){
+const getGenericApiCallById = async (target, id) => {
+    if (target[target.length - 1] !== "/") {
         target = target + "/";
     }
 
@@ -70,8 +70,8 @@ const getGenericApiCallById = async (target,id) => {
  * @param id int id of API
  * @returns {{}}
  */
-export const getGenericApiCallById_element = async (target,id) => {
-    const res = getGenericApiCallById(target,id).then((res) => {
+export const getGenericApiCallById_element = async (target, id) => {
+    const res = getGenericApiCallById(target, id).then((res) => {
         try {
             return res.data;
         } catch (e) {
@@ -174,3 +174,37 @@ export const getTokenConnexion_element = async (user, pwd) => {
     return (await res);
 }
 
+/**
+ * Valide Payment of order
+ * @param cardNumber string card number
+ * @param cardExpirationDate string card expiration date
+ * @param cardCvx string card cvx
+ * @returns {Promise<axios.AxiosResponse<any>>}
+ */
+const validePayment = async (cardNumber, cardExpirationDate, cardCvx) => {
+    console.log(
+        "http://localhost:3001/PaymentValidation?cardNumber=" + cardNumber + "&cardExpirationDate=" + cardExpirationDate + "&cardCvx=" + cardCvx
+    );
+    return axios.get(
+        "http://localhost:3001/PaymentValidation?cardNumber=" + cardNumber + "&cardExpirationDate=" + cardExpirationDate + "&cardCvx=" + cardCvx
+    );
+}
+
+/**
+ * Valide Payment of order
+ * @param cardNumber string card number
+ * @param cardExpirationDate string card expiration date
+ * @param cardCvx string card cvx
+ * @returns {{}}
+ */
+export const validePayment_element = async (cardNumber, cardExpirationDate, cardCvx) => {
+    const res = validePayment(cardNumber, cardExpirationDate, cardCvx).then((res) => {
+        try {
+            return res.data;
+        } catch (e) {
+            return e;
+        }
+    });
+
+    return (await res);
+}
