@@ -1,10 +1,6 @@
 import axios from "axios";
 import Config from "./../environments/Config.json";
 
-// Variables
-// const key_user = getConfigAPI("key_user");
-// const key_pass = getConfigAPI("key_pass");
-
 /**
  * get info api in Config.json
  * @param key string key in Config.json in API
@@ -13,6 +9,10 @@ import Config from "./../environments/Config.json";
 const getConfigAPI = (key) => {
     return Config.API[key];
 }
+
+// Variables
+// const key_user = getConfigAPI("key_user");
+// const key_pass = getConfigAPI("key_pass");
 
 
 /**
