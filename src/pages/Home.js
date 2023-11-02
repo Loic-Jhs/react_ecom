@@ -1,4 +1,6 @@
 import { React, useState, useEffect } from 'react';
+import { Navbar } from '../components/Navbar';
+import {Footer} from "../components/Footer";
 import './pagesStyles/Home.css'
 
 const Home = () => {
@@ -16,6 +18,8 @@ const Home = () => {
 
     return (
         <div className='body'>
+            <Navbar />
+            <Footer />
             <h1 className='title'>{pageData.title.rendered}</h1>
             <div className="contentWrapper" dangerouslySetInnerHTML={{ __html: pageData.content.rendered }} />
         </div>
