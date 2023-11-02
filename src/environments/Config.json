@@ -1,8 +1,6 @@
 {
-  "API" : {
-    "key_user" : "",
-    "key_pass": "",
-    "url_api_product" : "",
-    "url_api_Token" : ""
+  "API": {
+    "key_user": "",
+    "key_pass": ""
   }
 }
