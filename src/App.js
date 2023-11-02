@@ -9,6 +9,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="ApiTest" element={<Api />} />
+          <Route path="/" element={<Home />}>
+          </Route>
         </Routes>
       </BrowserRouter>
   );
