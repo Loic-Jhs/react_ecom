@@ -18,12 +18,27 @@ const getConfigAPI = (key) => {
 /**
  * Get all products
  * @returns {Promise<axios.AxiosResponse<any>>}
- * @constructor
  */
-export const ProductAPI = async () => {
+const ProductAPI = async () => {
     return axios.get(
         "https://eisee-it.o3creative.fr/2023/groupe2/wp-json/wp/v2/product"
     )
+}
+
+/**
+ * Get all products
+ * @returns {}
+ */
+export const ProductAPI_element = async () => {
+    const res = ProductAPI().then((res) => {
+        try {
+            return res.data;
+        } catch (e) {
+            return e;
+        }
+    });
+
+    return (await res);
 }
 
 /**
@@ -31,10 +46,27 @@ export const ProductAPI = async () => {
  * @param id int id of product
  * @returns {Promise<axios.AxiosResponse<any>>}
  */
-export const getItemsProductAPI = async (id) => {
+const getItemsProductAPI = async (id) => {
     return axios.get(
         "https://eisee-it.o3creative.fr/2023/groupe2/wp-json/wp/v2/product/" + id,
     );
+}
+
+/**
+ * Get a product by id
+ * @param id int id of product
+ * @returns {}
+ */
+export const getItemsProductAPI_element = async (id) => {
+    const res = getItemsProductAPI(id).then((res) => {
+        try {
+            return res.data;
+        } catch (e) {
+            return e;
+        }
+    });
+
+    return (await res);
 }
 
 /**
@@ -43,7 +75,7 @@ export const getItemsProductAPI = async (id) => {
  * @param pwd string password
  * @returns {Promise<*|axios.AxiosResponse<any>>}
  */
-export const getTokenConnexion = async (user, pwd) => {
+const getTokenConnexion = async (user, pwd) => {
     try {
         return axios.post(
             "https://eisee-it.o3creative.fr/2023/groupe2/wp-json/jwt-auth/v1/token/",
@@ -55,5 +87,23 @@ export const getTokenConnexion = async (user, pwd) => {
     } catch (e) {
         return e
     }
+}
+
+/**
+ * get token of connexion
+ * @param user string username
+ * @param pwd string password
+ * @returns token string
+ */
+export const getTokenConnexion_element = async (user, pwd) => {
+    const res = getTokenConnexion(user, pwd).then((res) => {
+        try {
+            return res.data.token;
+        } catch (e) {
+            return e;
+        }
+    });
+
+    return (await res);
 }
 
