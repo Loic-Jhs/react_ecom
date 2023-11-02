@@ -13,8 +13,8 @@ export const Footer = () => {
                 <div className="footer-section links">
                     <h3>Liens Rapides</h3>
                     <ul>
-                        <li><Link to="/categories">Catégories</Link></li>
-                        <li><Link to="/promotions">Promotions</Link></li>
+                        <li><Link to="/accueil">Accueil</Link></li>
+                        <li><Link to="/boutique">Boutique</Link></li>
                         <li><Link to="/contact">Contact</Link></li>
                     </ul>
                 </div>
