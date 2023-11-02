@@ -14,7 +14,6 @@ const getConfigAPI = (key) => {
 // const key_user = getConfigAPI("key_user");
 // const key_pass = getConfigAPI("key_pass");
 
-
 /**
  * Get all products
  * @returns {Promise<axios.AxiosResponse<any>>}
@@ -27,7 +26,7 @@ const ProductAPI = async () => {
 
 /**
  * Get all products
- * @returns {}
+ * @returns {[]}
  */
 export const ProductAPI_element = async () => {
     const res = ProductAPI().then((res) => {
@@ -55,7 +54,7 @@ const getItemsProductAPI = async (id) => {
 /**
  * Get a product by id
  * @param id int id of product
- * @returns {}
+ * @returns {{}}
  */
 export const getItemsProductAPI_element = async (id) => {
     const res = getItemsProductAPI(id).then((res) => {
