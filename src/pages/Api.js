@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import './pagesStyles/Api.css';
 import {
     getItemsProductAPI_element,
     getTokenConnexion_element,
@@ -8,9 +9,16 @@ import {
 import {
     jsonToObj,
     setCookie,
-    getCookie
-} from "../Utils/Utils";
+    getCookie, deleteCookie
+} from "../utils/Utils";
+import {Navbar} from "../components/Navbar";
+import {Footer} from "../components/Footer";
 
+/**
+ * page de test des API
+ * @returns {Element}
+ * @constructor
+ */
 export const Api = () => {
     const [print, setPrint] = useState(JSON.stringify({}));
     const [ID, setID] = useState(0);
@@ -36,6 +44,11 @@ export const Api = () => {
         []
     );
 
+    const onclickDeleteToken = () => {
+        deleteCookie("token");
+        setToken(getCookie("token"));
+    }
+
     const onclick = (value) => {
         if (value === "all") {
             ProductAPI_element().then((res) => {
@@ -54,10 +67,10 @@ export const Api = () => {
             });
         }
         if (value !== "all") {
-            console.log(Data.id)
+            console.log(Data[0].id)
             console.log(Data)
         } else {
-            console.log(Data[0].id)
+            console.log(Data.id)
             console.log(Data)
         }
     }
@@ -73,23 +86,30 @@ export const Api = () => {
     // console.log(data)
 
     return (
-        <div>
-            <p>Token: {token}</p>
-            <br/>
-            <div className="button-block">
-                <button onClick={() => onclick(117)}>Get items 117</button>
-                <button onClick={() => onclick(105)}>Get items 105</button>
-                <button onClick={() => onclick(124)}>Get items 124</button>
-                <button onClick={() => onclick("all")}>Get All items</button>
-                <br/>
-                <p>ID {ID} | {ID_list}</p>
+        <div className="ClassAPI">
+            <Navbar/>
+            <main className="ClassAPI_main">
+                <h1 className="ClassAPI_title">API</h1>
+                <p className="ClassAPI_Token"> Token: <button onClick={() => onclickDeleteToken()}>Delete token</button>
+                    <div className="ClassAPI_Token_div">{token}</div>
+                </p>
                 <hr/>
                 <br/>
-
-                <div>
-                    {print}
+                <div className="button-block">
+                    <button onClick={() => onclick(117)}>Get items 117</button>
+                    <button onClick={() => onclick(105)}>Get items 105</button>
+                    <button onClick={() => onclick(124)}>Get items 124</button>
+                    <button onClick={() => onclick("all")}>Get All items</button>
+                    <br/>
+                    <p className="ClassAPI_ID">ID {ID} | {ID_list}</p>
+                    <hr/>
+                    <br/>
+                    <div>
+                        {print}
+                    </div>
                 </div>
-            </div>
+            </main>
+            <Footer/>
         </div>
     );
 };

@@ -1,0 +1,31 @@
+.ClassAPI_Token, .ClassAPI_ID {
+    all: unset;
+}
+
+.ClassAPI_title {
+    text-align: center;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.ClassAPI_Token_div{
+    font-size: 10px;
+    width: 100%;
+}
+
+.ClassAPI_main{
+    margin: 1px;
+    padding: 10px;
+}
+
+.ClassAPI .footer {
+    border-top: black solid 2px;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+}
+
+.ClassAPI .mobile-navbar {
+    border-bottom: black solid 2px;
+}
