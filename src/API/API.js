@@ -243,7 +243,6 @@ const validePayment = async (cardNumber, cardExpirationDate, cardCvx) => {
         "http://localhost:3001/PaymentValidation?cardNumber=" + cardNumber + "&cardExpirationDate=" + cardExpirationDate + "&cardCvx=" + cardCvx
     );
 }
-
 /**
  * Valide Payment of order
  * @param cardNumber string card number
@@ -259,6 +258,5 @@ export const validePayment_element = async (cardNumber, cardExpirationDate, card
             return e;
         }
     });
-
     return (await res);
 }
