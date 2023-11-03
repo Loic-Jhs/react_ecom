@@ -5,6 +5,9 @@ import {Api} from "./pages/Api";
 import Shop from "./pages/Shop";
 import Login from "./pages/Login";
 import Items from "./pages/Items";
+import Cart from "./pages/Cart";
+import Payement from "./pages/Payment";
+import Payment from "./pages/Payment";
 
 export default function App() {
     return (
@@ -14,6 +17,8 @@ export default function App() {
                 <Route path="/home" element={<Home />} />
                 <Route path="/ApiTest" element={<Api />} />
                 <Route path="/Boutiques" element={<Shop />} />
+                <Route path="/Cart" element={<Cart />} />
+                <Route path="/Payment" element={<Payment />} />
                 <Route path="/Boutiques/products/:productId" element={<Items />} />
                 <Route path="/compte" element={<Login />}/>
             </Routes>

@@ -4,6 +4,7 @@ import {Navbar} from '../components/Navbar';
 import {Footer} from '../components/Footer';
 import {getCookie} from "../utils/Cookies";
 import {changePage} from "../utils/Utils";
+import Cart from "./Cart";
 
 
 const Shop = () => {
@@ -14,6 +15,7 @@ const Shop = () => {
         <div>
             <Navbar/>
             <AllItems/>
+            <Cart/>
             <Footer/>
         </div>
     );

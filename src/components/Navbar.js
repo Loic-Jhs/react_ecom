@@ -26,7 +26,7 @@ export const Navbar = () => {
                         <ShoppingCartIcon />
                     </IconButton>
                 </Link>
-                <Link to="/panier" className="nav-item connexion-link mobile-text">Panier</Link>
+                <Link to="/cart" className="nav-item connexion-link mobile-text">Panier</Link>
 
                 <Link to="/compte">
                     <IconButton className="icon-button icon-color">
