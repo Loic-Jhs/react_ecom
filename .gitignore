@@ -3,6 +3,9 @@
 # Jetbrains files
 /.idea
 
+# serveur
+/serveurjs/node_modules
+
 # dependencies
 /node_modules
 /.pnp
