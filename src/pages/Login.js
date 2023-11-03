@@ -1,0 +1,70 @@
+import React, { useState } from 'react';
+import './pagesStyles/Login.css';
+
+const Login = () => {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  // const [rememberMe, setRememberMe] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Username:', username);
+    console.log('Password:', password);
+    // console.log('Remember me:', rememberMe);
+  };
+
+  return (
+    <div className="login-container">
+      <div className="centered-content">
+        <h2>Login</h2>
+        <form onSubmit={handleSubmit}>
+          <div className="input-container">
+            <div className="icon">
+              <span role="img" aria-label="User">👤</span>
+            </div>
+            <input
+              id="username"
+              type="text"
+              placeholder="Username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            ></input>
+          </div>
+          <div className="input-container">
+            <div className="icon">
+              <span role="img" aria-label="Lock">🔒</span>
+            </div>
+            <input
+              id="password"
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+
+          {/* <label htmlFor="remember-me">
+            <input
+              type="checkbox"
+              id="remember-me"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+            />
+            Remember me
+          </label> */}
+
+          <button type="submit">Login</button>
+        </form>
+        <p>Forgot your password? <a href="/forgot-password">Click here</a></p>
+        <p>New here? <a href="/signup">Sign Up</a></p>
+      </div>
+    </div>
+  );
+};
+
+export default Login;
+
+
+
+
+        

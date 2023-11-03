@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import {Api} from "./pages/Api";
 import Shop from "./pages/Shop";
-
+import Login from "./pages/Login";
 
 export default function App() {
     return (
@@ -12,6 +12,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="ApiTest" element={<Api />} />
           <Route path="/Boutiques" element={<Shop />} />
+          <Route path="/compte" element={<Login />}/>
         </Routes>
       </BrowserRouter>
   );

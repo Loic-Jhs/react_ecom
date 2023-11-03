@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './componentsStyles/Navbar.css';
+import './componentsStyles/Login.css';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
