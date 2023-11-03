@@ -1,47 +1,39 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import './pagesStyles/Login.css';
 import {
     getTokenConnexion_element
 } from "../API/API";
-import {getCookie, setCookie} from '../utils/Cookies';
-import {Navbar} from '../components/Navbar';
-import {Footer} from '../components/Footer';
-import {changePage} from "../utils/Utils";
+import { getCookie, setCookie } from '../utils/Cookies';
+import { Navbar } from '../components/Navbar';
+import { Footer } from '../components/Footer';
 
 const Login = () => {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
-    const [rememberMe, setRememberMe] = useState(false);
     const [error, setError] = useState('');
-
-    if (getCookie("token") !== '') {
-        changePage('/Boutiques')
-    }
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        getTokenConnexion_element(username, password).then((res) => {
+        getTokenConnexion_element(username, password)
+            .then((res) => {
                 try {
                     setCookie("token", res, 1);
                     if (getCookie("token") !== '') {
-                        changePage('/Boutiques')
+                        document.location.href = "/Boutiques";
                     }
                 } catch (e) {
-                    console.log(e)
+                    console.log(e);
                     setCookie("token", "", 1);
+                    setError("Connection Error");
                 }
-            }
-        ).catch((e) => {
-                console.error(e)
-                setError("Erreur de connexion")
-            }
-        )
-        // console.log('Remember me:', rememberMe);
+            })
+            .catch((e) => setError("Connection Error"));
+
     };
 
     return (
         <div>
-            <Navbar/>
+            <Navbar />
 
             <div className="login-container">
 
@@ -73,17 +65,21 @@ const Login = () => {
                             />
                         </div>
 
-                        {<label htmlFor="remember-me">
-                            <input
-                                type="checkbox"
-                                id="remember-me"
-                                checked={rememberMe}
-                                onChange={(e) => setRememberMe(e.target.checked)}
-                            />
-                            Remember me
-                        </label>}
+                        {/* {<label htmlFor="remember-me">
+              <input
+                type="checkbox"
+                id="remember-me"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+              />
+              Remember me
+            </label>} */}
 
-                        {error}
+                        {error && (
+                            <div className="error-message"> {/* Ajoutez une classe CSS pour personnaliser l'affichage */}
+                                {error}
+                            </div>
+                        )}
 
                         <button type="submit">Login</button>
                     </form>
@@ -91,14 +87,9 @@ const Login = () => {
                     <p>New here? <a href="/signup">Sign Up</a></p>
                 </div>
             </div>
-            <Footer/>
+            <Footer />
         </div>
     );
 };
 
 export default Login;
-
-
-
-
-        
