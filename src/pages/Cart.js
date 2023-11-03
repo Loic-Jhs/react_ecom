@@ -3,6 +3,7 @@ import CartItem from "../components/CartItem";
 import {Navbar} from "../components/Navbar";
 import {Footer} from "../components/Footer";
 import "./pagesStyles/Cart.css"
+import {changePage} from "../utils/Utils";
 const Cart = () => {
     const [cartItems, setCartItems] = useState([]);
 
@@ -12,8 +13,7 @@ const Cart = () => {
     };
 
     const validateCart = () => {
-        // Mettez ici votre logique de validation du panier
-        alert('Panier validé !');
+        changePage("/Payment")
     };
     {
 

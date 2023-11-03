@@ -1,13 +1,23 @@
-import React, { useState } from 'react';
-import {validateCreditCard} from "../utils/ValideCreditCard";
+import React, {useEffect, useState} from 'react';
+import {validePayment_element} from "../API/API";
+import {FilterAlt} from "@mui/icons-material";
 
 const Payment = () => {
     const [cardNumber, setCardNumber] = useState('');
     const [cardExpirationDate, setCardExpirationDate] = useState('');
     const [cardCvx, setCardCvx] = useState('');
+    const [result, setResult] = useState('');
+    const [resultError, setResultError] = useState(false);
 
     const handlePayment = () => {
-        validateCreditCard(cardNumber);
+        validePayment_element(cardNumber, cardExpirationDate, cardCvx).then((response) => {
+            setResult(response.paymentValidation);
+            setResultError(response.paymentValidationBoolean);
+        }).catch((error) => {
+            setResult('Erreur lors du paiement');
+            setResultError(false);
+        });
+
     };
 
     return (
@@ -43,6 +53,9 @@ const Payment = () => {
                 </div>
                 <button type="button" onClick={handlePayment}>Valider le Paiement</button>
             </form>
+            <div id="result">
+                {result}
+            </div>
         </div>
     );
 };
