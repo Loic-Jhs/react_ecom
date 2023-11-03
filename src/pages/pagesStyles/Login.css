@@ -98,5 +98,12 @@
   .login-container a:hover {
     text-decoration: underline;
   } 
-  
-  
+
+
+  .error-message { 
+    color: rgb(241, 12, 12);
+    padding: 5px;
+    font-size: 14px;
+    margin-top: 10px;
+    text-decoration: underline;
+  }
