@@ -3,9 +3,8 @@ import './pagesStyles/Api.css';
 import {
     getItemsProductAPI_element,
     getTokenConnexion_element,
-    ProductAPI_element,
-    getGenericApiCallById_element,
-    validePayment_element
+    getTokenConnexion,
+    ProductAPI_element, getGenericApiCallById_element
 } from "../API/API";
 import {jsonToObj} from "../utils/Utils";
 import {setCookie, getCookie, deleteCookie} from "../utils/Cookies"
@@ -23,7 +22,6 @@ export const Api = () => {
     const [ID_list, setID_list] = useState("[]");
     const [Data, setData] = useState({});
     const [token, setToken] = useState("")
-    const [apiValidePaymentResponse, setApiValidePaymentResponse] = useState("")
 
     // getTokenConnexion_element("", "").then((res) => {
     //         try {
@@ -46,20 +44,6 @@ export const Api = () => {
     const onclickDeleteToken = () => {
         deleteCookie("token");
         setToken(getCookie("token"));
-    }
-
-    const onclickVerifyPayment = (cardNumber, cardExpirationDate, cardCvx) => {
-        validePayment_element(cardNumber, cardExpirationDate, cardCvx).then((res) => {
-            try {
-                setApiValidePaymentResponse(JSON.stringify(res));
-            } catch (e) {
-                setApiValidePaymentResponse(JSON.stringify(e));
-            }
-        });
-    }
-
-    const onclickClearValidePayment = () => {
-        setApiValidePaymentResponse("");
     }
 
     const onclick = (value) => {
@@ -93,9 +77,9 @@ export const Api = () => {
         } else {
             console.log(Data)
         }
+
+
     }
-
-
 
     // const data = JSON.parse(getItemsProductAPI_element(124).then((res) => {
     //     try{
@@ -114,11 +98,6 @@ export const Api = () => {
                 <h1 className="ClassAPI_title">API</h1>
                 <p className="ClassAPI_Token"> Token: <button onClick={() => onclickDeleteToken()}>Delete token</button>
                     <div className="ClassAPI_Token_div">{token}</div>
-                </p>
-                <hr/>
-                <br/>
-                <p className="ClassAPI_ValidePayment"> Valide Payment: <button onClick={() => onclickVerifyPayment("1234567891234567", "12/22", "123")}>Test Payment 1234567891234567</button> <button onClick={() => onclickClearValidePayment()}>Clear</button>
-                    <div className="ClassAPI_ValidePayment_div">{apiValidePaymentResponse}</div>
                 </p>
                 <hr/>
                 <br/>

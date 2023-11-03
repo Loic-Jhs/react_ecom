@@ -6,4 +6,3 @@
 export const jsonToObj = (json) => {
     return JSON.parse(JSON.stringify(json));
 }
-
