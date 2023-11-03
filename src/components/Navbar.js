@@ -21,7 +21,7 @@ export const Navbar = () => {
             </div>
 
             <div className="nav-right-links">
-                <Link to="/panier">
+                <Link to="/cart">
                     <IconButton className="icon-button icon-color">
                         <ShoppingCartIcon />
                     </IconButton>
