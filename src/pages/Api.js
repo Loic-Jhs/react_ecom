@@ -5,9 +5,7 @@ import {
     getTokenConnexion_element,
 
     getTokenConnexion,
-    ProductAPI_element, getGenericApiCallById_element
-    ProductAPI_element,
-    getGenericApiCallById_element,
+    ProductAPI_element, getGenericApiCallById_element,
     validePayment_element, getWooCommerce, getWooCommerceById, setWooCommerce
 
 } from "../API/API";
