@@ -5,7 +5,7 @@ import {
     getTokenConnexion_element,
     ProductAPI_element,
     getGenericApiCallById_element,
-    validePayment_element, getWooCommerce, getWooCommerceById
+    validePayment_element, getWooCommerce, getWooCommerceById, setWooCommerce
 } from "../API/API";
 import {jsonToObj} from "../utils/Utils";
 import {setCookie, getCookie, deleteCookie} from "../utils/Cookies"
@@ -25,16 +25,16 @@ export const Api = () => {
     const [token, setToken] = useState("")
     const [apiValidePaymentResponse, setApiValidePaymentResponse] = useState("")
 
-    // getTokenConnexion_element("", "").then((res) => {
-    //         try {
-    //             console.log(res)
-    //             setCookie("token", res, 1);
-    //         } catch (e) {
-    //             console.log(e)
-    //             setCookie("token", "", 1);
-    //         }
-    //     }
-    // );
+     getTokenConnexion_element("client", "*dISYkpIx8rKoP&0xKlUUGaC").then((res) => {
+             try {
+                 console.log(res)
+                 setCookie("token", res, 1);
+             } catch (e) {
+                 console.log(e)
+                 setCookie("token", "", 1);
+             }
+         }
+     );
 
     useEffect(
         () => {
@@ -93,6 +93,8 @@ export const Api = () => {
                 setID_list("[]")
                 setData(jsonToObj(res));
             });
+        }else if (value === "setwoo") {
+            setWooCommerce();
         } else {
             getItemsProductAPI_element(value).then((res) => {
                 setPrint(JSON.stringify({responce: res}));
@@ -143,8 +145,9 @@ export const Api = () => {
                     <button onClick={() => onclick(124)}>Get items 124</button>
                     <button onClick={() => onclick("all")}>Get All items</button>
                     <button onClick={() => onclick("woo")}>woo</button>
-                    <button onClick={() => onclick("test")}>Test Api Generic</button>
                     <button onClick={() => onclick(168)}>Get Orders 168</button>
+                    <button onClick={() => onclick("setwoo")}>Set New Order</button>
+                    <button onClick={() => onclick("test")}>Test Api Generic</button>
                     <br/>
                     <p className="ClassAPI_ID">ID {ID} | {ID_list}</p>
                     <hr/>
