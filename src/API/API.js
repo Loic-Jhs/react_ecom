@@ -174,3 +174,91 @@ export const getTokenConnexion_element = async (user, pwd) => {
     return (await res);
 }
 
+
+/**
+ * get woocommerce orders
+ * @returns token string
+ */
+export const getWooCommerce = async () => {
+
+    return axios.get(
+        "https://eisee-it.o3creative.fr/2023/groupe2/wp-json/wc/v3/orders",
+        {
+            auth: {
+                "username": "ck_e30e489bfe9990edb792ce1ad7436620dff7cb29",
+                "password": "cs_82c3e0ccfb784baa8052e1edfbc438aa3f3724fc"
+            }
+
+        }
+    );
+}
+
+    /**
+ * get woocommerce orders by id
+ * @param id integer
+ * @returns order string
+ */
+export const getWooCommerceById = async (id) => {
+
+        return axios.get(
+            "https://eisee-it.o3creative.fr/2023/groupe2/wp-json/wc/v3/orders/" + id,
+            {
+                auth: {
+                    "username": "ck_e30e489bfe9990edb792ce1ad7436620dff7cb29",
+                    "password": "cs_82c3e0ccfb784baa8052e1edfbc438aa3f3724fc"
+                }
+
+            }
+        );
+    }
+
+        /**
+ * set WooCommerce Order
+ * @param id integer
+ * @returns order string
+ */
+export const setWooCommerce = async () => {
+
+        return axios.post(
+            "https://eisee-it.o3creative.fr/2023/groupe2/wp-json/wc/v3/orders/",
+            {
+                auth: {
+                    "username": "ck_e30e489bfe9990edb792ce1ad7436620dff7cb29",
+                    "password": "cs_82c3e0ccfb784baa8052e1edfbc438aa3f3724fc"
+                }
+            }
+
+        );
+    }
+
+/**
+ * Valide Payment of order
+ * @param cardNumber string card number
+ * @param cardExpirationDate string card expiration date
+ * @param cardCvx string card cvx
+ * @returns {Promise<axios.AxiosResponse<any>>}
+ */
+const validePayment = async (cardNumber, cardExpirationDate, cardCvx) => {
+    return axios.get(
+        "http://localhost:3001/PaymentValidation?cardNumber=" + cardNumber + "&cardExpirationDate=" + cardExpirationDate + "&cardCvx=" + cardCvx
+    );
+}
+
+/**
+ * Valide Payment of order
+ * @param cardNumber string card number
+ * @param cardExpirationDate string card expiration date
+ * @param cardCvx string card cvx
+ * @returns {{}}
+ */
+export const validePayment_element = async (cardNumber, cardExpirationDate, cardCvx) => {
+    const res = validePayment(cardNumber, cardExpirationDate, cardCvx).then((res) => {
+        try {
+            return res.data;
+        } catch (e) {
+            return e;
+        }
+    });
+
+    return (await res);
+}
