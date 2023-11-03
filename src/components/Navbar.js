@@ -42,7 +42,7 @@ export const Navbar = () => {
 
             <div className={`nav-center-links ${isOpen ? 'open' : ''}`}>
                 <ul className="nav-links">
-                    <li><Link to="/Accueil" className="nav-item">Accueil</Link></li>
+                    <li><Link to="/" className="nav-item">Accueil</Link></li>
                     <li><Link to="/Boutiques" className="nav-item">Boutiques</Link></li>
 
 

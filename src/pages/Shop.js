@@ -8,7 +8,7 @@ import {changePage} from "../utils/Utils";
 
 const Shop = () => {
     if (getCookie("token")==='') {
-        changePage('/home')
+        changePage('/compte')
     }
     return (
         <div>
